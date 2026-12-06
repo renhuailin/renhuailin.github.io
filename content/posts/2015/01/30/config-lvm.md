@@ -1,18 +1,18 @@
 ---
 layout: post
-title: "配置LVM"
+title: 配置LVM
 date: 2015-01-30 12:30:00
 author: 任怀林
-categories: 
-- blog
-- other
+categories:
+  - blog
+  - linux
 thumb: linux.png
 isCJKLanguage: true
 ---
 
 1 为虚拟机新加一块disk，用fdisk把它分成lvm的分区。
 
-{% highlight sh %}
+```
 root@localhost:~# fdisk /dev/xvdb 
 Command (m for help): m
 Command action
@@ -32,10 +32,11 @@ Command action
    v   verify the partition table
    w   write table to disk and exit
    x   extra functionality (experts only)
-{% endhighlight %}
+```
+
 
 2 显示当前的分区表
-{% highlight sh %}
+```
 Command (m for help): p 
 
 Disk /dev/xvdb: 107.4 GB, 107374182400 bytes
@@ -47,11 +48,12 @@ Disk identifier: 0xdd2fff2e
 
     Device Boot      Start         End      Blocks   Id  System
 
-{% endhighlight %}
+```
 
-#创建一个新的分区
 
-{% highlight sh %}
+# 创建一个新的分区
+
+```bash
 Command (m for help): n
 Partition type:
    p   primary (0 primary, 0 extended, 4 free)
@@ -72,9 +74,12 @@ Using default value 2048
 #这里把整个盘分成了一个区
 Last sector, +sectors or +size{K,M,G} (2048-209715199, default 209715199): 
 Using default value 209715199
+```
+
 
 # 把分区类型转成lvm
 
+```
 Command (m for help): t
 Selected partition 1
 
@@ -164,7 +169,7 @@ Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disk identifier: 0x00000000
 
-Disk /dev/mapper/localhost--vg-root doesn't contain a valid partition table
+Disk /dev/mapper/localhost--vg-root doesn\'t contain a valid partition table
 
 Disk /dev/mapper/localhost--vg-swap_1: 1337 MB, 1337982976 bytes
 255 heads, 63 sectors/track, 162 cylinders, total 2613248 sectors
@@ -173,7 +178,7 @@ Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disk identifier: 0x00000000
 
-Disk /dev/mapper/localhost--vg-swap_1 doesn't contain a valid partition table
+Disk /dev/mapper/localhost--vg-swap_1 doesn\'t contain a valid partition table
 
 #创建一个lvm物理卷pv
 root@localhost:~# pvcreate /dev/xvdb1
@@ -317,4 +322,5 @@ none                            5.0M     0  5.0M   0% /run/lock
 none                            4.8G     0  4.8G   0% /run/shm
 none                            100M     0  100M   0% /run/user
 /dev/xvda1                      236M   37M  187M  17% /boot
-{% endhighlight %}
+```
+

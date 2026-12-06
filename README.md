@@ -7,7 +7,7 @@ git submodule update --init --recursive
 
 创建新页面
 ```
-hugo new content posts/my-first-post.md
+hugo new content posts/2026/03/24/new_post.md
 ```
 
 本地运行测试

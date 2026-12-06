@@ -4,8 +4,8 @@ title: 为docker私有registry配置nginx反向代理
 date: 2016-01-05 11:30:21
 author: 任怀林
 categories:
-- blog
-- docker
+  - docker
+  - linux
 thumb: docker.png
 isCJKLanguage: true
 ---
